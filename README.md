@@ -6,8 +6,8 @@
   </p>
 </div>
 
-![Next.js](https://shields.io)
-![Tailwind CSS](https://shields.io)
+https://img.shields.io/badge/build-Next.JS-brightgreen?style=for-the-badge
+https://img.shields.io/badge/build-Tailwind CSS-brightgreen?style=for-the-badge
 
 ## Preview
 <img width="1920" height="906" alt="home" src="https://github.com/user-attachments/assets/9d7aca95-bcd8-4c7a-adce-b3b5a2e32f1b" />

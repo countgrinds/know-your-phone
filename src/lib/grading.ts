@@ -35,6 +35,7 @@ export function getIPRatingDescription(
 
 
 
+
 export function getPerformanceGrade(
   cpuName: string | null | undefined
 ): string {
@@ -54,6 +55,14 @@ export function getPerformanceGrade(
     return "Flagships and High Ends";
   }
 
+  // Apple Bionic chips
+  if (
+    /apple\s*a\d+\s*bionic/i.test(processor) ||
+    /\ba\d+\s*bionic\b/i.test(processor)
+  ) {
+    return "Flagships and High Ends";
+  }
+
   // Qualcomm Snapdragon 7 series
   if (/snapdragon\s*7(?:\s|$)/i.test(processor)) {
     return "Midrange";
@@ -62,6 +71,35 @@ export function getPerformanceGrade(
   // MediaTek Dimensity 8000 and 7000 series
   if (/dimensity\s*(?:8\d{3}|7\d{3})/i.test(processor)) {
     return "Midrange";
+  }
+
+  // Google Tensor chips
+  if (
+    /google\s*tensor(?:\s*g\d+)?/i.test(processor) ||
+    /\btensor\s*g\d+\b/i.test(processor)
+  ) {
+    return "Midrange";
+  }
+
+  // Samsung Exynos processors (supports suffixes like 2400s)
+  const exynosMatch = processor.match(
+    /\bexynos\s*(\d+)[a-z]*\b/i
+  );
+
+  if (exynosMatch) {
+    const model = parseInt(exynosMatch[1], 10);
+
+    // 2000 multiples = Flagship
+    if (model % 2000 === 0) {
+      return "Flagships and High Ends";
+    }
+
+    // 1000 multiples = Midrange
+    if (model % 1000 === 0) {
+      return "Midrange";
+    }
+
+    return "Budget";
   }
 
   return "Budget";

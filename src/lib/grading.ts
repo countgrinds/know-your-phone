@@ -81,26 +81,24 @@ export function getPerformanceGrade(
     return "Midrange";
   }
 
-  // Samsung Exynos processors (supports suffixes like 2400s)
-  const exynosMatch = processor.match(
-    /\bexynos\s*(\d+)[a-z]*\b/i
-  );
+// Samsung Exynos processors
+const exynosMatch = processor.match(/\bexynos[\s-]*(\d+)/i);
 
-  if (exynosMatch) {
-    const model = parseInt(exynosMatch[1], 10);
+if (exynosMatch) {
+  const model = parseInt(exynosMatch[1], 10);
 
-    // 2000 multiples = Flagship
-    if (model % 2000 === 0) {
-      return "Flagships and High Ends";
-    }
-
-    // 1000 multiples = Midrange
-    if (model % 1000 === 0) {
-      return "Midrange";
-    }
-
-    return "Budget";
+  // Flagship processors
+  if (model >= 2000) {
+    return "Flagships and High Ends";
   }
+
+  // Midrange processors
+  if (model >= 1000) {
+    return "Midrange";
+  }
+
+  return "Budget";
+}
 
   return "Budget";
 }
